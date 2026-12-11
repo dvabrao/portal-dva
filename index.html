@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal DVA</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--bg:#fff;--ink:#16201b;--mut:#66736c;--em:#00875a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{position:fixed;inset:env(safe-area-inset-top) 0 0 0;width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:var(--bg)}
+.tela{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:var(--bg)}
+.tela.on{display:flex}
+.tela img{width:88px;height:88px;border-radius:22px}
+.tela h1{margin:0;font-size:22px}
+.tela p{margin:0;max-width:340px;color:var(--mut);font-size:15px;line-height:1.5}
+.tela a{color:var(--em);font-weight:600}
+button{border:0;border-radius:14px;padding:14px 28px;font:inherit;font-size:16px;font-weight:700;background:var(--em);color:#fff}
+</style>
+</head>
+<body>
+<iframe id="app" title="Portal DVA" allow="clipboard-read; clipboard-write; camera"></iframe>
+<div class="tela" id="carregando"><img src="icons/icon-192.png" alt=""><p>Abrindo o Portal DVA…</p><p id="lento" hidden>Está demorando? Verifique a internet e <a href="#" onclick="location.reload();return false">tente de novo</a>.</p></div>
+<div class="tela" id="instalar"><img src="icons/icon-192.png" alt=""><h1>Portal DVA</h1>
+  <button id="btnInstalar" hidden>Instalar o app</button>
+  <p id="comoInstalar">Para instalar: no Chrome, toque nos <b>3 pontinhos</b> e em <b>“Instalar app”</b> (ou “Instalar e criar atalho” → <b>Instalar</b>).</p>
+  <p id="chaveOk" hidden>✓ Chave guardada neste aparelho.</p>
+  <p id="semChave" hidden>Este aparelho ainda não tem a chave. Abra o link com a chave que o Daniel enviou.</p>
+  <a href="?abrir=1">Abrir sem instalar</a></div>
+<div class="tela" id="offline"><img src="icons/icon-192.png" alt=""><p>Sem internet. Os dados ficam no Google, então o app precisa de conexão.</p><a href="#" onclick="location.reload();return false">Tentar de novo</a></div>
+<script>
+const BACKEND='https://script.google.com/macros/s/AKfycbw7B33i7YwunRKU-QUXrXzxi1V1yTlsxc5nLbRUfwCRVA9MABCN3yfMKDapvzMGittK1w/exec';
+const q=new URLSearchParams(location.search);let chave=q.get('chave');
+try{if(chave)localStorage.setItem('portal-dva-chave',chave);else chave=localStorage.getItem('portal-dva-chave')}catch(e){}
+if(q.has('chave')){q.delete('chave');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''))}
+const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const frame=document.getElementById('app');const on=id=>document.getElementById(id).classList.add('on');
+if(!navigator.onLine){frame.remove();on('offline')}
+else if((instalado||q.get('abrir')==='1')&&chave){on('carregando');frame.setAttribute('credentialless','');frame.credentialless=true;
+  frame.src=BACKEND+'?k='+encodeURIComponent(chave);frame.addEventListener('load',()=>document.getElementById('carregando').classList.remove('on'));
+  setTimeout(()=>document.getElementById('lento').hidden=false,12000)}
+else{frame.remove();on('instalar');document.getElementById(chave?'chaveOk':'semChave').hidden=false}
+let pedido=null;const btn=document.getElementById('btnInstalar');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;btn.hidden=false});
+btn.addEventListener('click',async()=>{if(!pedido)return;pedido.prompt();await pedido.userChoice;pedido=null;btn.hidden=true});
+addEventListener('appinstalled',()=>{document.getElementById('comoInstalar').textContent='App instalado! Abra pelo ícone “Portal DVA” na tela inicial.'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
