@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portal DVA</title>
+<title>Portal Financeiro DVA</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -23,9 +23,9 @@ button{border:0;border-radius:14px;padding:14px 28px;font:inherit;font-size:16px
 </style>
 </head>
 <body>
-<iframe id="app" title="Portal DVA" allow="clipboard-read; clipboard-write; camera"></iframe>
-<div class="tela" id="carregando"><img src="icons/icon-192.png" alt=""><p>Abrindo o Portal DVA…</p><p id="lento" hidden>Está demorando? Verifique a internet e <a href="#" onclick="location.reload();return false">tente de novo</a>.</p></div>
-<div class="tela" id="instalar"><img src="icons/icon-192.png" alt=""><h1>Portal DVA</h1>
+<iframe id="app" title="Portal Financeiro DVA" allow="clipboard-read; clipboard-write; camera"></iframe>
+<div class="tela" id="carregando"><img src="icons/icon-192.png" alt=""><p>Abrindo o Portal Financeiro DVA…</p><p id="lento" hidden>Está demorando? Verifique a internet e <a href="#" onclick="location.reload();return false">tente de novo</a>.</p></div>
+<div class="tela" id="instalar"><img src="icons/icon-192.png" alt=""><h1>Portal Financeiro DVA</h1>
   <button id="btnInstalar" hidden>Instalar o app</button>
   <p id="comoInstalar">Para instalar: no Chrome, toque nos <b>3 pontinhos</b> e em <b>“Instalar app”</b> (ou “Instalar e criar atalho” → <b>Instalar</b>).</p>
   <p id="chaveOk" hidden>✓ Chave guardada neste aparelho.</p>
@@ -49,7 +49,7 @@ else{frame.remove();on('instalar');document.getElementById(chave?'chaveOk':'semC
 let pedido=null;const btn=document.getElementById('btnInstalar');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;btn.hidden=false});
 btn.addEventListener('click',async()=>{if(!pedido)return;pedido.prompt();await pedido.userChoice;pedido=null;btn.hidden=true});
-addEventListener('appinstalled',()=>{document.getElementById('comoInstalar').textContent='App instalado! Abra pelo ícone “Portal DVA” na tela inicial.'});
+addEventListener('appinstalled',()=>{document.getElementById('comoInstalar').textContent='App instalado! Abra pelo ícone “Portal Financeiro DVA” na tela inicial.'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
