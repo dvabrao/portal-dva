@@ -39,8 +39,10 @@ try{if(chave)localStorage.setItem('portal-dva-chave',chave);else chave=localStor
 if(q.has('chave')){q.delete('chave');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''))}
 const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const frame=document.getElementById('app');const on=id=>document.getElementById(id).classList.add('on');
+let jaViu=false;try{jaViu=localStorage.getItem('portal-dva-viu-instalar')==='1';localStorage.setItem('portal-dva-viu-instalar','1')}catch(e){}
+const forcar=q.get('instalar')==='1';
 if(!navigator.onLine){frame.remove();on('offline')}
-else if((instalado||q.get('abrir')==='1')&&chave){on('carregando');frame.setAttribute('credentialless','');frame.credentialless=true;
+else if((instalado||q.get('abrir')==='1'||(jaViu&&!forcar))&&chave){on('carregando');frame.setAttribute('credentialless','');frame.credentialless=true;
   frame.src=BACKEND+'?k='+encodeURIComponent(chave);frame.addEventListener('load',()=>document.getElementById('carregando').classList.remove('on'));
   setTimeout(()=>document.getElementById('lento').hidden=false,12000)}
 else{frame.remove();on('instalar');document.getElementById(chave?'chaveOk':'semChave').hidden=false}
